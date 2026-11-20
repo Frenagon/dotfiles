@@ -27,6 +27,50 @@ hl.window_rule({
 	focus_on_activate = false,
 })
 
+-- Since Obsidian 1.15 the window maps with the bare title "obsidian" and only
+-- later switches to "<note> - <vault> - Obsidian <version>". Workspace rules
+-- are evaluated only at map time, so the rules above see "obsidian" and send
+-- every vault to workspace 3. Re-place the window the first time its title
+-- names a vault; the tag makes this one-shot so manual moves stick.
+local obsidianVaultWorkspaces = {
+	{ pattern = "Campaign Notes", workspace = "4" },
+	{ pattern = "D&D 5E", workspace = "4" },
+	{ pattern = obsidian.defaultVault, workspace = "3" },
+}
+local OBSIDIAN_PLACED_TAG = "obsidian-placed"
+
+local function hasTag(window, tag)
+	for _, t in ipairs(window.tags or {}) do
+		if t == tag then
+			return true
+		end
+	end
+	return false
+end
+
+hl.on("window.title", function(window)
+	if not (window and window.class and window.title) then
+		return
+	end
+	if not window.class:lower():find("obsidian", 1, true) then
+		return
+	end
+	if hasTag(window, OBSIDIAN_PLACED_TAG) then
+		return
+	end
+
+	for _, vault in ipairs(obsidianVaultWorkspaces) do
+		if window.title:find(vault.pattern .. " - Obsidian", 1, true) then
+			local target = "address:" .. window.address
+			hl.dispatch(hl.dsp.window.tag({ tag = "+" .. OBSIDIAN_PLACED_TAG, window = target }))
+			if not (window.workspace and tostring(window.workspace.id) == vault.workspace) then
+				hl.dispatch(hl.dsp.window.move({ workspace = vault.workspace, follow = false, window = target }))
+			end
+			return
+		end
+	end
+end)
+
 hl.window_rule({
 	name = "music-workspace",
 	match = {
