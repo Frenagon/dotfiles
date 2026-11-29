@@ -10,6 +10,23 @@ end
 
 local hostname = get_hostname()
 
+-- Omarchy sets xwayland:force_zero_scaling, so XWayland apps render at raw
+-- pixels and must scale themselves. Steam (and other X11 toolkits) take that
+-- scale from Xft.dpi, which nothing sets here (xrdb isn't installed), so they
+-- fall back to 1x; STEAM_FORCE_DESKTOPUI_SCALING / -forcedesktopscaling are
+-- ignored by the current client. Write Xft.dpi (96 * scale) straight onto the
+-- XWayland root window, retrying until XWayland is up.
+local function set_xwayland_dpi(dpi)
+	hl.on("hyprland.start", function()
+		hl.exec_cmd(
+			"sh -c 'for i in $(seq 30); do xprop -root -f RESOURCE_MANAGER 8s"
+				.. " -set RESOURCE_MANAGER \"$(printf \"Xft.dpi:\\t"
+				.. dpi
+				.. "\\n\")\" && exit; sleep 1; done'"
+		)
+	end)
+end
+
 if hostname == "AdaLaptop" then
 	local builtInMonitorOptions = {
 		output = "eDP-1",
@@ -20,6 +37,10 @@ if hostname == "AdaLaptop" then
 	}
 
 	hl.monitor(builtInMonitorOptions)
+
+	-- XWayland can't scale per monitor, so this matches eDP-1; on the 1.25
+	-- externals XWayland apps (Steam) will look a bit large.
+	set_xwayland_dpi(192)
 
 	local function merge_dictionaries(base, additions)
 		local new_dict = {}
@@ -102,6 +123,8 @@ if hostname == "AdaLaptop" then
 	-- 	end
 	-- end)
 elseif hostname == "Ada" then
+	set_xwayland_dpi(120) -- matches DP-1's 1.25
+
 	-- DP-1 logical size is 3440/1.25 x 1440/1.25 = 2752x1152.
 	-- 10-bit framebuffer so HDR passthrough (cm_auto_hdr below) doesn't
 	-- get tone-mapped down to 8-bit and band.
