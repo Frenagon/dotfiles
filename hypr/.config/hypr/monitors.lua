@@ -38,9 +38,9 @@ if hostname == "AdaLaptop" then
 
 	hl.monitor(builtInMonitorOptions)
 
-	-- XWayland can't scale per monitor, so this matches eDP-1; on the 1.25
-	-- externals XWayland apps (Steam) will look a bit large.
-	set_xwayland_dpi(192)
+	-- XWayland can't scale per monitor. Steam at eDP-1's full 2x (192) was
+	-- too large, and every step down still looked big, so keep 1x.
+	set_xwayland_dpi(96)
 
 	local function merge_dictionaries(base, additions)
 		local new_dict = {}
