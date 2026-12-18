@@ -1,0 +1,31 @@
+#! /usr/bin/env bash
+# obsidian-vault VAULT WORKSPACE
+# Brings an Obsidian vault's window to WORKSPACE: restores it if it was
+# minimized (Omarchy parks those on special:minimized, where the workspace
+# keybind alone can't reach them), otherwise opens the vault if no window
+# for it exists. A window already on a normal workspace is left alone.
+# Requires: hyprctl, jq
+set -euo pipefail
+
+if [[ $# -ne 2 ]]; then
+  echo "Usage: $(basename "$0") VAULT WORKSPACE" >&2
+  exit 1
+fi
+vault="$1"
+workspace="$2"
+
+# Titles look like "<note> - <vault> - Obsidian <version>". Match per vault,
+# so an open window for one vault doesn't stop another vault from opening.
+window="$(hyprctl clients -j 2>/dev/null | jq -c --arg suffix "$vault - Obsidian" '
+  [ .[] | select((.class // "") | test("obsidian"; "i"))
+        | select((.title // "") | contains($suffix)) ] | first // empty')"
+
+if [[ -z "$window" ]]; then
+  exec uwsm app -- xdg-open "obsidian://open?vault=$vault"
+fi
+
+if [[ "$(jq -r '.workspace.name' <<<"$window")" == special:minimized ]]; then
+  address="$(jq -r '.address' <<<"$window")"
+  hyprctl dispatch "hl.dsp.window.move({ workspace = \"$workspace\", follow = false, window = \"address:$address\" })" >/dev/null
+  hyprctl dispatch "hl.dsp.focus({ window = \"address:$address\" })" >/dev/null
+fi

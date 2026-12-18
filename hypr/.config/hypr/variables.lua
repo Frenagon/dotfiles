@@ -16,6 +16,7 @@ return {
 	-- ~/.local/scripts on PATH (only .bashrc adds it), so a bare name here
 	-- would resolve to the wrong binary.
 	run_if_closed = os.getenv("HOME") .. "/.local/scripts/run_if_closed",
+	obsidian_vault = os.getenv("HOME") .. "/.local/scripts/obsidian-vault",
 	terminalTmux = os.getenv("HOME") .. "/.local/scripts/omarchy-launch-terminal-tmux",
 
 	-- Modifier

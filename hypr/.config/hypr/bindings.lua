@@ -15,28 +15,8 @@ local run_if_closed = vars.run_if_closed
 -- to that (not replace it) so the first press also launches the app.
 hl.bind(mainMod .. " + 1", hl.dsp.exec_cmd(run_if_closed .. " --class '" .. browserClass .. "' --workspace 1 -- " .. browser))
 hl.bind(mainMod .. " + 2", hl.dsp.exec_cmd(run_if_closed .. " --class '" .. terminalClass .. "' --workspace 2 -- " .. vars.terminalTmux))
-hl.bind(
-	mainMod .. " + 3",
-	hl.dsp.exec_cmd(
-		run_if_closed
-			.. " --title '"
-			.. obsidian.title
-			.. "' --regex --workspace 3 -- xdg-open 'obsidian://open?vault="
-			.. obsidian.defaultVault
-			.. "'"
-	)
-)
-hl.bind(
-	mainMod .. " + 4",
-	hl.dsp.exec_cmd(
-		run_if_closed
-			.. " --title '"
-			.. obsidian.title
-			.. "' --regex --workspace 4 -- xdg-open 'obsidian://open?vault="
-			.. obsidian.defaultGameVault
-			.. "'"
-	)
-)
+hl.bind(mainMod .. " + 3", hl.dsp.exec_cmd(vars.obsidian_vault .. " '" .. obsidian.defaultVault .. "' 3"))
+hl.bind(mainMod .. " + 4", hl.dsp.exec_cmd(vars.obsidian_vault .. " '" .. obsidian.defaultGameVault .. "' 4"))
 hl.bind(mainMod .. " + 5", hl.dsp.exec_cmd(run_if_closed .. " --title '" .. musicTitle .. "' --regex --workspace 5 -- " .. music))
 hl.bind(mainMod .. " + 6", hl.dsp.exec_cmd(run_if_closed .. " --class 'Godot' --workspace 6 -- godot"))
 

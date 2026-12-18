@@ -54,6 +54,7 @@ structure mirrors your home directory. Stow symlinks the contents into `~`.
 │   └── .local/
 │       └── scripts/
 │           ├── run_if_closed                -> ~/.local/scripts/run_if_closed
+│           ├── obsidian-vault               -> ~/.local/scripts/obsidian-vault
 │           └── omarchy-launch-terminal-tmux  -> ~/.local/scripts/omarchy-launch-terminal-tmux
 ├── foot/
 │   └── .config/
