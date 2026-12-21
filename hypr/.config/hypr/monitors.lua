@@ -123,13 +123,13 @@ if hostname == "AdaLaptop" then
 	-- 	end
 	-- end)
 elseif hostname == "Ada" then
-	set_xwayland_dpi(120) -- matches DP-1's 1.25
+	set_xwayland_dpi(120) -- matches DP-2's 1.25
 
-	-- DP-1 logical size is 3440/1.25 x 1440/1.25 = 2752x1152.
+	-- DP-2 logical size is 3440/1.25 x 1440/1.25 = 2752x1152.
 	-- 10-bit framebuffer so HDR passthrough (cm_auto_hdr below) doesn't
 	-- get tone-mapped down to 8-bit and band.
 	hl.monitor({
-		output = "DP-1",
+		output = "DP-2",
 		disabled = false,
 		mode = "3440x1440@180",
 		position = "0x0",
@@ -137,7 +137,7 @@ elseif hostname == "Ada" then
 		bitdepth = 10,
 	})
 
-	-- Placed to the right of DP-1, vertically centered against its
+	-- Placed to the right of DP-2, vertically centered against its
 	-- 1152px logical height: (1152 - 2160) / 2 = -504.
 	hl.monitor({
 		output = "HDMI-A-1",
