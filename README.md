@@ -64,6 +64,9 @@ structure mirrors your home directory. Stow symlinks the contents into `~`.
 │   └── .config/
 │       └── ghostty/
 │           └── config           -> ~/.config/ghostty/config
+├── claude/
+│   └── .claude/
+│       └── statusline-command.sh -> ~/.claude/statusline-command.sh
 └── omarchy/
     └── .config/
         └── omarchy/
@@ -137,6 +140,9 @@ loudly until installed.
 | `scripts` | `jq` | yes | used by `run_if_closed` to query `hyprctl clients -j` |
 | `foot` | `foot` | yes | the terminal itself |
 | `ghostty` | `ghostty` | yes | the terminal itself |
+| `claude` | `claude` (Claude Code CLI) | yes | the status line is inert without it |
+| `claude` | `jq`, `git` | yes | parse Claude's status JSON; branch/dirty segment |
+| `claude` | a Nerd Font | yes | the nix and git-branch glyphs |
 | `hypr` | [`zen-browser-bin`](https://aur.archlinux.org/packages/zen-browser-bin) (AUR) | yes | installs as `zen-browser`; autostarted on workspace 1 and bound to `SUPER+1` |
 | `hypr` | `obsidian` | yes | vaults opened at autostart and by the `SUPER+3`/`SUPER+4` binds |
 | `hypr` | [`ytmdesktop`](https://aur.archlinux.org/packages/ytmdesktop) (AUR) | yes | installs as `youtube-music-desktop-app`; autostarted on workspace 5 and bound to `SUPER+5` |
@@ -179,6 +185,23 @@ theme — the stock default is square). Shipping that `hyprland.lua` makes
 theme-set skip the generated one, so it re-sets the accent border colours
 too. Activate with `omarchy-theme-set plastik-genesis` (or `-retro`/`-odyssey`)
 after stowing. Untested against a real Omarchy install.
+
+**claude note:** only the status line script is tracked, not
+`~/.claude/settings.json`: Claude Code and Omarchy's
+`omarchy-theme-set-claude` both rewrite that file (write-temp-then-`mv`),
+which would replace a stow symlink with a plain file, and it also holds
+per-machine plugin/model state. On a new machine, after `stow claude`, add
+this to `~/.claude/settings.json` (or run `/statusline` in Claude Code):
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "bash \"$HOME/.claude/statusline-command.sh\""
+}
+```
+
+The script mirrors the `starship` package's prompt: directory, nix shell,
+git branch with clean/dirty mark, then model and context remaining.
 
 **ssh note:** this repo only tracks `~/.ssh/config` — never the private keys
 themselves. After stowing, `ssh` will refuse to use `~/.ssh` or its keys if

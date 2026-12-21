@@ -1,5 +1,5 @@
-# Claude Code local state
-.claude/
+# Claude Code local state (repo root only; claude/.claude/ is a stow package)
+/.claude/
 
 # OS junk
 .DS_Store
