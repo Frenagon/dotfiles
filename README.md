@@ -111,6 +111,7 @@ loudly until installed.
 | `bash` | `bash` | yes | the shell itself |
 | `tmux` | `tmux` | yes | 3.x, for the XDG config path |
 | `tmux` | [TPM](https://github.com/tmux-plugins/tpm) | yes | plugin manager — clone to `~/.config/tmux/plugins/tpm`; see the note at the top of `tmux/.config/tmux/tmux.conf` |
+| `tmux` | `tmux-sensible`, `tmux-resurrect`, `tmux-continuum`, [`tmux-agent-sidebar`](https://github.com/hiroppy/tmux-agent-sidebar) | yes | installed by TPM (`prefix + I`) |
 | `bat` | `bat` | yes | the tool itself |
 | `bash` | `starship` | optional | prompt (Omarchy's `default/bash/init` runs `starship init`) |
 | `starship` | `starship` | yes | the prompt config is inert without it |
@@ -136,6 +137,8 @@ loudly until installed.
 | `scripts` | `jq` | yes | used by `run_if_closed` to query `hyprctl clients -j` |
 | `foot` | `foot` | yes | the terminal itself |
 | `ghostty` | `ghostty` | yes | the terminal itself |
+| `hypr` | [`zen-browser-bin`](https://aur.archlinux.org/packages/zen-browser-bin) (AUR) | yes | installs as `zen-browser`; autostarted on workspace 1 and bound to `SUPER+1` |
+| `hypr` | `obsidian` | yes | vaults opened at autostart and by the `SUPER+3`/`SUPER+4` binds |
 | `hypr` | [`ytmdesktop`](https://aur.archlinux.org/packages/ytmdesktop) (AUR) | yes | installs as `youtube-music-desktop-app`; autostarted on workspace 5 and bound to `SUPER+5` |
 | `hypr` | `godot` | yes | bound to `SUPER+6`, workspace 6 |
 
