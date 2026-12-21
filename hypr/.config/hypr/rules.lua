@@ -83,10 +83,53 @@ hl.window_rule({
 hl.window_rule({
 	name = "godot-workspace",
 	match = {
-		class = "Godot",
+		class = "Godot|org\\.godotengine\\..*",
 	},
 	workspace = "6",
 })
+
+-- Godot draws its boot splash inside the same window that later becomes the
+-- Project Manager/editor, titled just "Godot" until loading finishes. Tiled on
+-- the ultrawide, the splash gets stretched, so float that window small and
+-- centered while it splashes, then tile it again once the title changes.
+-- Godot renders the splash into a fixed 1152x800 buffer that the compositor
+-- scales to the window, so the size must keep that 1.44 aspect: 922x640 is
+-- 1152x800 at this monitor's 1.25 scale, i.e. pixel-exact.
+hl.window_rule({
+	name = "godot-splash",
+	match = {
+		class = "Godot|org\\.godotengine\\..*",
+		title = "Godot",
+	},
+	float = true,
+	center = true,
+	size = { 922, 640 },
+})
+
+local godotSplashes = {}
+
+hl.on("window.open", function(window)
+	if window and (window.class == "Godot" or (window.class or ""):find("^org%.godotengine%.")) and window.title == "Godot" then
+		godotSplashes[window.address] = true
+	end
+end)
+
+hl.on("window.destroy", function(window)
+	if window then
+		godotSplashes[window.address] = nil
+	end
+end)
+
+hl.on("window.title", function(window)
+	if not (window and godotSplashes[window.address]) or window.title == "Godot" then
+		return
+	end
+
+	godotSplashes[window.address] = nil
+	if window.floating then
+		hl.dispatch(hl.dsp.window.float({ action = "off", window = "address:" .. window.address }))
+	end
+end)
 
 hl.window_rule({
 	name = "gaming-workspace",
