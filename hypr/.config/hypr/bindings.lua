@@ -23,10 +23,3 @@ hl.bind(mainMod .. " + 6", hl.dsp.exec_cmd(run_if_closed .. " --class 'Godot' --
 -- The silvaio.gamemode bar plugin (~/.config/omarchy/plugins/silvaio.gamemode)
 -- doesn't wire up a keybind itself; its README says to add this.
 o.bind(mainMod .. " + CTRL + G", "Game Mode", "omarchy-shell silvaio.gamemode toggleMode")
-
--- Dictation keys from before Alt + Space and Right Alt became the defaults.
--- Remove these lines to give the keys back to applications.
-if o.dictation_installed and o.dictation_installed() then
-  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
-  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
-end
