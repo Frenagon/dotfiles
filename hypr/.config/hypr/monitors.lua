@@ -124,6 +124,9 @@ if hostname == "AdaLaptop" then
 	-- end)
 elseif hostname == "Ada" then
 	set_xwayland_dpi(120) -- matches DP-2's 1.25
+	-- Steam multiplies Xft.dpi by GDK_SCALE, and Omarchy defaults that to 2,
+	-- which made it 2.5x here.
+	hl.env("GDK_SCALE", "1")
 
 	-- DP-2 logical size is 3440/1.25 x 1440/1.25 = 2752x1152.
 	-- 10-bit framebuffer so HDR passthrough (cm_auto_hdr below) doesn't
