@@ -138,3 +138,18 @@ hl.window_rule({
 	},
 	workspace = "10",
 })
+
+-- Exiled Exchange 2's overlay is a transparent window covering the whole game,
+-- so blur (and any decoration) would apply to the game itself.
+hl.window_rule({
+	name = "exiled-exchange-overlay",
+	match = {
+		class = "exiled-exchange-2",
+	},
+	float = true,
+	no_blur = true,
+	no_shadow = true,
+	no_anim = true,
+	border_size = 0,
+	rounding = 0,
+})
