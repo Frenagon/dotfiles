@@ -139,12 +139,12 @@ hl.window_rule({
 	workspace = "10",
 })
 
--- Exiled Exchange 2's overlay is a transparent window covering the whole game,
--- so blur (and any decoration) would apply to the game itself.
+-- Exiled Exchange 2 and Awakened PoE Trade overlays are transparent windows
+-- covering the whole game, so blur (and any decoration) would apply to the game itself.
 hl.window_rule({
-	name = "exiled-exchange-overlay",
+	name = "poe-trade-overlays",
 	match = {
-		class = "exiled-exchange-2",
+		class = "exiled-exchange-2|[Aa]wakened-poe-trade",
 	},
 	float = true,
 	no_blur = true,
@@ -153,3 +153,26 @@ hl.window_rule({
 	border_size = 0,
 	rounding = 0,
 })
+
+-- The overlay opens before the game goes fullscreen, and Hyprland hides floating
+-- windows that were already there, so raise it back over the game. Pinning would
+-- also do that, but the overlay would then follow and keep focus on every workspace.
+hl.on("window.fullscreen", function(window)
+	if not (window and window.workspace and (window.class or ""):find("^steam_app_")) then
+		return
+	end
+
+	local workspace = window.workspace.id
+	hl.timer(function()
+		for _, overlay in ipairs(hl.get_windows()) do
+			local class = (overlay.class or ""):lower()
+			if
+				(class == "exiled-exchange-2" or class == "awakened-poe-trade")
+				and overlay.workspace
+				and overlay.workspace.id == workspace
+			then
+				hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top", window = "address:" .. overlay.address }))
+			end
+		end
+	end, { timeout = 50, type = "oneshot" })
+end)
