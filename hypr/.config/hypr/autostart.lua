@@ -18,5 +18,5 @@ hl.on("hyprland.start", function()
 			.. obsidian.defaultGameVault
 			.. "'"
 	)
-	hl.exec_cmd("uwsm app -- " .. vars.music, { workspace = "5 silent" })
+	hl.exec_cmd(vars.music, { workspace = "5 silent" })
 end)

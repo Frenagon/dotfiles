@@ -1,7 +1,7 @@
 local vars = require("hypr.variables")
 local obsidian = require("hypr.programs.obsidian")
 
-local musicTitle = vars.musicTitle
+local musicClass = vars.musicClass
 
 -- Hyprland matches class/title with a full-string regex (RE2::FullMatch), so
 -- patterns need their own leading/trailing ".*" to match a substring. Obsidian's
@@ -74,7 +74,7 @@ end)
 hl.window_rule({
 	name = "music-workspace",
 	match = {
-		title = musicTitle,
+		class = musicClass,
 	},
 	workspace = "5 silent",
 	focus_on_activate = false,

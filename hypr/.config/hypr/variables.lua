@@ -8,9 +8,11 @@ return {
 	-- StartupWMClass=zen; confirm against `hyprctl clients` if SUPER+1 keeps
 	-- spawning new windows instead of focusing the existing one.
 	browserClass  = "zen",
-	-- ytmdesktop's AUR package installs its binary as youtube-music-desktop-app.
-	music         = "youtube-music-desktop-app",
-	musicTitle    = ".*YouTube Music.*",
+	-- Omarchy web app, so it opens in Chrome even though Zen is the default.
+	music         = "omarchy-launch-webapp https://music.youtube.com",
+	-- From `omarchy-webapp-window-class https://music.youtube.com`. Matching the
+	-- class, not the title, leaves YouTube Music tabs in a normal browser alone.
+	musicClass    = "chrome-music.youtube.com__-Default",
 
 	-- Full paths: Hyprland's compositor environment doesn't have
 	-- ~/.local/scripts on PATH (only .bashrc adds it), so a bare name here

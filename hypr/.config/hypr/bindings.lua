@@ -6,7 +6,7 @@ local terminalClass = vars.terminalClass
 local browser = vars.browser
 local browserClass = vars.browserClass
 local music = vars.music
-local musicTitle = vars.musicTitle
+local musicClass = vars.musicClass
 
 local run_if_closed = vars.run_if_closed
 
@@ -17,7 +17,7 @@ hl.bind(mainMod .. " + 1", hl.dsp.exec_cmd(run_if_closed .. " --class '" .. brow
 hl.bind(mainMod .. " + 2", hl.dsp.exec_cmd(run_if_closed .. " --class '" .. terminalClass .. "' --workspace 2 -- " .. vars.terminalTmux))
 hl.bind(mainMod .. " + 3", hl.dsp.exec_cmd(vars.obsidian_vault .. " '" .. obsidian.defaultVault .. "' 3"))
 hl.bind(mainMod .. " + 4", hl.dsp.exec_cmd(vars.obsidian_vault .. " '" .. obsidian.defaultGameVault .. "' 4"))
-hl.bind(mainMod .. " + 5", hl.dsp.exec_cmd(run_if_closed .. " --title '" .. musicTitle .. "' --regex --workspace 5 -- " .. music))
+hl.bind(mainMod .. " + 5", hl.dsp.exec_cmd(run_if_closed .. " --class '" .. musicClass .. "' --workspace 5 -- " .. music))
 hl.bind(mainMod .. " + 6", hl.dsp.exec_cmd(run_if_closed .. " --class 'Godot' --workspace 6 -- godot"))
 
 -- The silvaio.gamemode bar plugin (~/.config/omarchy/plugins/silvaio.gamemode)

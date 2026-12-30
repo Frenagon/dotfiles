@@ -145,7 +145,7 @@ loudly until installed.
 | `claude` | a Nerd Font | yes | the nix and git-branch glyphs |
 | `hypr` | [`zen-browser-bin`](https://aur.archlinux.org/packages/zen-browser-bin) (AUR) | yes | installs as `zen-browser`; autostarted on workspace 1 and bound to `SUPER+1` |
 | `hypr` | `obsidian` | yes | vaults opened at autostart and by the `SUPER+3`/`SUPER+4` binds |
-| `hypr` | [`ytmdesktop`](https://aur.archlinux.org/packages/ytmdesktop) (AUR) | yes | installs as `youtube-music-desktop-app`; autostarted on workspace 5 and bound to `SUPER+5` |
+| `hypr` | `google-chrome` (or `chromium`) | yes | runs the YouTube Music web app (`omarchy webapp install "YouTube Music" https://music.youtube.com https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/youtube-music.png`); autostarted on workspace 5 and bound to `SUPER+5` |
 | `hypr` | `godot` | yes | bound to `SUPER+6`, workspace 6 |
 
 Everything else nvim needs (LSP servers, remaining formatters) is self-installed by
